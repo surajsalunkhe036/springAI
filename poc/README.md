@@ -9,7 +9,7 @@ A proof-of-concept Spring Boot application demonstrating local LLM integration w
 | Component | Technology / Version | Notes |
 | :--- | :--- | :--- |
 | **Language** | Java `21` | Configured in `pom.xml` |
-| **Framework** | Spring Boot `4.2.0` | `spring-boot-starter-parent` |
+| **Framework** | Spring Boot `4.2.0` | `spring-boot-starter-parent`(Spring AI Bill of Materials) |
 | **AI Framework** | Spring AI `2.1.0` | `spring-ai-bom` |
 | **LLM Runtime** | Ollama (`ollama/ollama:latest`) | Managed via `compose.yaml` & `spring-boot-docker-compose` |
 | **Chat Model** | `qwen2.5:7b` | `temperature: 0.0`, `num-ctx: 16384`, `init.pull-model-strategy: when_missing` |
