@@ -1,0 +1,28 @@
+services:
+  qdrant:
+    image: 'qdrant/qdrant:latest'
+    ports:
+      - '6334'
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_CONTEXT_LENGTH=16384
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama serve &
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        if ! ollama list | grep -q '^qwen2\.5:7b[[:space:]]'; then
+          ollama pull qwen2.5:7b
+        fi
+        wait
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  qdrant_data:
